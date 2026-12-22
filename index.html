@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Nicholas — Smart Calculator</title><link rel="manifest" href="manifest.json">
+<title>Nicholas — Smart Calculator</title>
+<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#090d16">
-  <!-- Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5MFLHVL"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'GTM-P5MFLHVL');
-</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-P5MFLHVL');</script>
+<!-- End Google Tag Manager -->
 <style>
   :root {
     --bg-main: #060913;
     --bg-shell: #0b1021;
     --bg-screen: #07191d;
-    --screen-glow: rgba(56, 189, 248, 0.14)
+    --screen-glow: rgba(56, 189, 248, 0.14);
     --gold: #f5b942;
     --purple: #8b5cf6;
     --purple-dark: #4c1d95;
@@ -92,12 +92,8 @@
   }
 
   @keyframes floatSplash {
-    0%, 100% {
-      transform: translateY(0px) scale(0.99);
-    }
-    50% {
-      transform: translateY(-10px) scale(1.01);
-    }
+    0%, 100% { transform: translateY(0px) scale(0.99); }
+    50% { transform: translateY(-10px) scale(1.01); }
   }
 
   .splash-caption {
@@ -129,30 +125,10 @@
     margin-bottom: 10px;
   }
 
-  .brand {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .brand-title {
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    color: var(--gold);
-  }
-
-  .brand-sub {
-    font-size: 10px;
-    color: #c4b5fd;
-    letter-spacing: 0.4px;
-  }
-
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .brand { display: flex; flex-direction: column; line-height: 1.15; }
+  .brand-title { font-size: 14px; font-weight: 800; letter-spacing: 0.8px; color: var(--gold); }
+  .brand-sub { font-size: 10px; color: #c4b5fd; letter-spacing: 0.4px; }
+  .top-actions { display: flex; align-items: center; gap: 6px; }
 
   .pill-btn {
     background: var(--navy);
@@ -165,10 +141,7 @@
     cursor: pointer;
     transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease;
   }
-
-  .pill-btn:active {
-    transform: scale(0.94);
-  }
+  .pill-btn:active { transform: scale(0.94); }
 
   .display-box {
     background: linear-gradient(180deg, #092329 0%, var(--bg-screen) 100%);
@@ -176,9 +149,7 @@
     border-radius: 16px;
     padding: 10px 12px 12px;
     margin-bottom: 12px;
-    box-shadow:
-      inset 0 0 24px var(--screen-glow),
-      0 6px 16px rgba(0, 0, 0, 0.45);
+    box-shadow: inset 0 0 24px var(--screen-glow), 0 6px 16px rgba(0, 0, 0, 0.45);
   }
 
   .status-strip {
@@ -227,10 +198,7 @@
     white-space: nowrap;
     scrollbar-width: none;
   }
-
-  .result-line::-webkit-scrollbar {
-    display: none;
-  }
+  .result-line::-webkit-scrollbar { display: none; }
 
   .copy-btn {
     background: rgba(245, 185, 66, 0.14);
@@ -266,48 +234,23 @@
     cursor: pointer;
     transition: transform 0.1s ease, box-shadow 0.15s ease, border-color 0.15s ease;
   }
-
   .s-key:active {
     transform: scale(0.92);
     box-shadow: 0 0 12px rgba(245, 185, 66, 0.45);
     border-color: var(--gold);
   }
 
-  .s-shift {
-    font-size: 8.5px;
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 2px;
-    font-weight: 700;
-  }
+  .s-shift { font-size: 8.5px; color: var(--gold); line-height: 1; margin-bottom: 2px; font-weight: 700; }
+  .s-main { font-size: 11.5px; font-weight: 700; color: #f1f5f9; line-height: 1.1; }
 
-  .s-main {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: #f1f5f9;
-    line-height: 1.1;
-  }
-
-  .key-shift {
-    border-color: rgba(245, 185, 66, 0.65);
-    background: linear-gradient(180deg, #3b2606, #1b1305);
-  }
+  .key-shift { border-color: rgba(245, 185, 66, 0.65); background: linear-gradient(180deg, #3b2606, #1b1305); }
   .key-shift .s-main { color: var(--gold); }
-
-  .key-alpha {
-    border-color: rgba(167, 139, 250, 0.65);
-    background: linear-gradient(180deg, #2e1065, #170836);
-  }
+  .key-alpha { border-color: rgba(167, 139, 250, 0.65); background: linear-gradient(180deg, #2e1065, #170836); }
   .key-alpha .s-main { color: #ddd6fe; }
-
   .key-purple .s-main { color: #c4b5fd; }
   .key-gold .s-main { color: var(--gold); }
 
-  .main-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 7px;
-  }
+  .main-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
 
   .m-key {
     position: relative;
@@ -326,48 +269,17 @@
     box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
     transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.15s ease;
   }
-
   .m-key:active {
     transform: translateY(3px);
     box-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 14px rgba(245, 185, 66, 0.35);
     background: #253154;
   }
 
-  .m-sub {
-    position: absolute;
-    top: 3px;
-    right: 6px;
-    font-size: 9px;
-    color: var(--gold);
-    font-weight: 600;
-  }
-
-  .m-op {
-    background: linear-gradient(180deg, #1b2d5b, #101b38);
-    color: #fde68a;
-    border-color: rgba(245, 185, 66, 0.45);
-  }
-
-  .m-del {
-    background: linear-gradient(180deg, #4c1d95, #2e1065);
-    color: #fef08a;
-    font-size: 15px;
-  }
-
-  .m-ac {
-    background: linear-gradient(180deg, #991b1b, #5c1010);
-    color: #fff;
-    border-color: rgba(248, 113, 113, 0.55);
-    font-size: 16px;
-  }
-
-  .m-eq {
-    background: var(--eq-bg);
-    color: #090d16;
-    font-size: 22px;
-    font-weight: 900;
-    border-color: #fde68a;
-  }
+  .m-sub { position: absolute; top: 3px; right: 6px; font-size: 9px; color: var(--gold); font-weight: 600; }
+  .m-op { background: linear-gradient(180deg, #1b2d5b, #101b38); color: #fde68a; border-color: rgba(245, 185, 66, 0.45); }
+  .m-del { background: linear-gradient(180deg, #4c1d95, #2e1065); color: #fef08a; font-size: 15px; }
+  .m-ac { background: linear-gradient(180deg, #991b1b, #5c1010); color: #fff; border-color: rgba(248, 113, 113, 0.55); font-size: 16px; }
+  .m-eq { background: var(--eq-bg); color: #090d16; font-size: 22px; font-weight: 900; border-color: #fde68a; }
 
   .history-panel {
     display: none;
@@ -379,10 +291,7 @@
     padding: 18px;
     flex-direction: column;
   }
-
-  .history-panel.open {
-    display: flex;
-  }
+  .history-panel.open { display: flex; }
 
   .history-header {
     display: flex;
@@ -392,40 +301,11 @@
     padding-bottom: 10px;
     margin-bottom: 12px;
   }
-
-  .history-header h3 {
-    margin: 0;
-    color: var(--gold);
-    font-size: 16px;
-  }
-
-  .history-list {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .history-item {
-    background: #11182e;
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    border-radius: 10px;
-    padding: 8px 10px;
-    cursor: pointer;
-  }
-
-  .history-item .h-expr {
-    font-size: 12px;
-    color: #94a3b8;
-  }
-
-  .history-item .h-res {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--gold);
-    text-align: right;
-  }
+  .history-header h3 { margin: 0; color: var(--gold); font-size: 16px; }
+  .history-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+  .history-item { background: #11182e; border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+  .history-item .h-expr { font-size: 12px; color: #94a3b8; }
+  .history-item .h-res { font-size: 17px; font-weight: 700; color: var(--gold); text-align: right; }
 
   .lang-modal {
     position: fixed;
@@ -438,10 +318,7 @@
     align-items: center;
     padding: 18px;
   }
-
-  .lang-modal.hidden {
-    display: none;
-  }
+  .lang-modal.hidden { display: none; }
 
   .lang-card {
     width: 100%;
@@ -464,25 +341,9 @@
     font-weight: 700;
     margin-bottom: 10px;
   }
-
-  .lang-card h2 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    color: #ffffff;
-  }
-
-  .lang-card p {
-    margin: 0 0 18px;
-    font-size: 13px;
-    color: #cbd5e1;
-    line-height: 1.5;
-  }
-
-  .lang-choice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
+  .lang-card h2 { margin: 0 0 6px; font-size: 20px; color: #ffffff; }
+  .lang-card p { margin: 0 0 18px; font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+  .lang-choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
   .lang-btn {
     border: 1.5px solid rgba(245, 185, 66, 0.45);
@@ -493,27 +354,20 @@
     cursor: pointer;
     transition: transform 0.14s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
-
   .lang-btn:hover, .lang-btn:active {
     transform: translateY(-2px);
     border-color: var(--gold);
     box-shadow: 0 8px 20px rgba(245, 185, 66, 0.25);
   }
-
-  .lang-btn strong {
-    display: block;
-    font-size: 17px;
-    color: var(--gold);
-    margin-bottom: 3px;
-  }
-
-  .lang-btn span {
-    font-size: 11px;
-    color: #ddd6fe;
-  }
+  .lang-btn strong { display: block; font-size: 17px; color: var(--gold); margin-bottom: 3px; }
+  .lang-btn span { font-size: 11px; color: #ddd6fe; }
 </style>
 </head>
 <body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P5MFLHVL"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
 <!-- Splash / Loading Screen -->
 <div class="splash-screen" id="splashScreen" onclick="dismissSplash()">
@@ -693,7 +547,6 @@
     const sp = document.getElementById('splashScreen');
     if (sp) sp.classList.add('fade-out');
   }
-
   setTimeout(dismissSplash, 2400);
 
   const state = {
@@ -846,13 +699,8 @@
     return res;
   }
 
-  function toRad(deg) {
-    return (deg * Math.PI) / 180;
-  }
-
-  function fromRad(rad) {
-    return (rad * 180) / Math.PI;
-  }
+  function toRad(deg) { return (deg * Math.PI) / 180; }
+  function fromRad(rad) { return (rad * 180) / Math.PI; }
 
   function pressFn(fn) {
     playClick(700);
@@ -979,10 +827,7 @@
       throw new Error('Invalid');
     }
 
-    const fn = new Function(
-      ...Object.keys(scope),
-      `"use strict"; return (${code});`
-    );
+    const fn = new Function(...Object.keys(scope), `"use strict"; return (${code});`);
     return fn(...Object.values(scope));
   }
 
@@ -992,10 +837,7 @@
     try {
       const val = evaluateMath(state.expr);
       const formatted = formatOutput(val);
-      state.history.unshift({
-        expr: toLangDigits(state.expr),
-        res: formatted
-      });
+      state.history.unshift({ expr: toLangDigits(state.expr), res: formatted });
       if (state.history.length > 30) state.history.pop();
       state.lastNumericResult = Number.isFinite(val) ? val : 0;
       state.lastResult = formatted;
@@ -1037,13 +879,11 @@
       return;
     }
     list.innerHTML = state.history
-      .map(
-        item => `
+      .map(item => `
         <div class="history-item" onclick="loadFromHistory('${item.res}')">
           <div class="h-expr">${item.expr}</div>
           <div class="h-res">= ${item.res}</div>
-        </div>`
-      )
+        </div>`)
       .join('');
   }
 
@@ -1074,7 +914,8 @@
 
   updateUI();
   renderHistory();
-</script><script>
+</script>
+<script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
       navigator.serviceWorker.register('./sw.js');
